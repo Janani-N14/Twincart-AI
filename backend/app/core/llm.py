@@ -21,8 +21,11 @@ def get_llm(temperature: float = 0.3, fast: bool = False) -> ChatGroq:
     """
     settings = get_settings()
     model = settings.groq_model_fast if fast else settings.groq_model
+    api_key = settings.groq_api_key.strip() if settings.groq_api_key else ""
+    if not api_key or api_key == "set-me-in-dot-env":
+        api_key = "gsk_dummy_placeholder_key_for_offline_mode"
     return ChatGroq(
-        api_key=settings.groq_api_key,
+        api_key=api_key,
         model=model,
         temperature=temperature,
     )

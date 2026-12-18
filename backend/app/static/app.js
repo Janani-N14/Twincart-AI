@@ -70,17 +70,23 @@ async function initAppData() {
       fetch(`${API_BASE}/api/twins/segments`).then(r => r.json()).catch(() => []),
     ]);
 
-    // Update Telemetry Header
-    if (healthRes.status === 'ok') {
-      document.getElementById('status-badge').innerHTML = '🟢 API Connected (FastAPI)';
-      document.getElementById('status-badge').className = 'badge badge-status';
-    } else {
-      document.getElementById('status-badge').innerHTML = '🟡 Standalone Local Mode';
+    // Update Telemetry if elements exist
+    const statusBadge = document.getElementById('status-badge');
+    if (statusBadge) {
+      if (healthRes.status === 'ok') {
+        statusBadge.innerHTML = '🟢 API Connected (FastAPI)';
+        statusBadge.className = 'badge badge-status';
+      } else {
+        statusBadge.innerHTML = '🟡 Local Mode';
+      }
     }
 
-    if (metricsRes) {
+    const telemBadge = document.getElementById('telemetry-badge');
+    if (telemBadge && metricsRes) {
       state.metrics = metricsRes;
-      document.getElementById('telemetry-badge').innerHTML = `MAPE: ${metricsRes.mape_percent.toFixed(2)}% | R²: ${metricsRes.r2_score.toFixed(4)}`;
+      telemBadge.innerHTML = `MAPE: ${metricsRes.mape_percent.toFixed(2)}% | R²: ${metricsRes.r2_score.toFixed(4)}`;
+    } else if (metricsRes) {
+      state.metrics = metricsRes;
     }
 
     // Populate Data
@@ -93,10 +99,10 @@ async function initAppData() {
     setupSimulationModule();
     setupSellerAdvisorModule();
 
-    showToast('TwinCart AI Digital Twins Initialized', 'success');
+    showToast('TwinCart AI Dashboard Ready', 'success');
   } catch (err) {
     console.error('Initialization error:', err);
-    showToast('Loaded local fallback data', 'warning');
+    showToast('Loaded fallback data', 'warning');
   }
 }
 
@@ -184,7 +190,7 @@ function renderRegionalForecastChart(twin) {
           label: 'Upper Uncertainty Band (+1.96σ)',
           data: upperBand,
           borderColor: 'transparent',
-          backgroundColor: 'rgba(255, 107, 53, 0.15)',
+          backgroundColor: 'rgba(255, 107, 53, 0.12)',
           fill: '+1',
           pointRadius: 0,
         },
@@ -198,21 +204,21 @@ function renderRegionalForecastChart(twin) {
         {
           label: 'Historical Sales (Past 14 Days)',
           data: histData.concat(new Array(7).fill(null)),
-          borderColor: '#2e86ab',
-          backgroundColor: '#2e86ab',
-          borderWidth: 3,
+          borderColor: '#0284c7',
+          backgroundColor: '#0284c7',
+          borderWidth: 2.5,
           tension: 0.3,
-          pointRadius: 4,
+          pointRadius: 3.5,
         },
         {
           label: 'XGBoost 7-Day Model Forecast',
           data: forecastData,
           borderColor: '#ff6b35',
           backgroundColor: '#ff6b35',
-          borderWidth: 3,
+          borderWidth: 2.5,
           borderDash: [5, 5],
           tension: 0.3,
-          pointRadius: 4,
+          pointRadius: 3.5,
         }
       ]
     },
@@ -220,16 +226,21 @@ function renderRegionalForecastChart(twin) {
       responsive: true,
       maintainAspectRatio: false,
       plugins: {
-        legend: { labels: { color: '#94a3b8' } },
+        legend: { labels: { color: '#334155', font: { family: 'Outfit', size: 12, weight: '500' } } },
         tooltip: {
+          backgroundColor: '#0f172a',
+          titleColor: '#ffffff',
+          bodyColor: '#f8fafc',
+          padding: 10,
+          cornerRadius: 8,
           callbacks: {
             label: (ctx) => `${ctx.dataset.label}: ${formatINR(ctx.parsed.y)}`
           }
         }
       },
       scales: {
-        x: { grid: { color: 'rgba(148, 163, 184, 0.1)' }, ticks: { color: '#94a3b8' } },
-        y: { grid: { color: 'rgba(148, 163, 184, 0.1)' }, ticks: { color: '#94a3b8', callback: (v) => formatINR(v) } }
+        x: { grid: { color: 'rgba(226, 232, 240, 0.8)' }, ticks: { color: '#64748b', font: { family: 'Outfit', size: 11 } } },
+        y: { grid: { color: 'rgba(226, 232, 240, 0.8)' }, ticks: { color: '#64748b', font: { family: 'Outfit', size: 11 }, callback: (v) => formatINR(v) } }
       }
     }
   });
@@ -253,18 +264,28 @@ function renderMonthlyClimateChart(twin) {
       datasets: [{
         label: 'Average Temp (°C)',
         data: temps,
-        backgroundColor: 'rgba(247, 197, 159, 0.7)',
-        borderColor: '#f7c59f',
+        backgroundColor: 'rgba(255, 107, 53, 0.7)',
+        borderColor: '#ff6b35',
+        borderWidth: 1,
         borderRadius: 4,
       }]
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
+      plugins: { 
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#0f172a',
+          titleColor: '#ffffff',
+          bodyColor: '#f8fafc',
+          padding: 10,
+          cornerRadius: 8,
+        }
+      },
       scales: {
-        x: { grid: { display: false }, ticks: { color: '#94a3b8' } },
-        y: { grid: { color: 'rgba(148, 163, 184, 0.1)' }, ticks: { color: '#94a3b8' } }
+        x: { grid: { display: false }, ticks: { color: '#64748b', font: { family: 'Outfit', size: 11 } } },
+        y: { grid: { color: 'rgba(226, 232, 240, 0.8)' }, ticks: { color: '#64748b', font: { family: 'Outfit', size: 11 } } }
       }
     }
   });
@@ -282,11 +303,11 @@ function setupCustomerSegmentsModule() {
       <div class="persona-header">
         <div class="persona-avatar">${idx === 0 ? '🎓' : idx === 1 ? '💼' : idx === 2 ? '🏡' : idx === 3 ? '🛍️' : '👨‍👩‍👦'}</div>
         <div>
-          <h4 style="color:#f8fafc;font-size:1rem;font-weight:700;">${seg.label}</h4>
-          <span style="font-size:0.75rem;color:#94a3b8;">${seg.age_range} yrs · Code: ${seg.segment_id}</span>
+          <h4 style="color: var(--text-primary); font-size: 0.98rem; font-weight: 700;">${seg.label}</h4>
+          <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 500;">${seg.age_range} yrs · Code: ${seg.segment_id}</span>
         </div>
       </div>
-      <div style="font-size:0.85rem;color:#cbd5e1;margin-bottom:0.5rem;">
+      <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.35rem; line-height: 1.5;">
         <b>Budget:</b> ${seg.budget_range || '₹500 - ₹2,000'}<br>
         <b>Price Sensitivity:</b> ${((seg.price_sensitivity || 0.7) * 100).toFixed(0)}%
       </div>
@@ -338,17 +359,26 @@ function renderSegmentComparisonChart() {
       datasets: [{
         label: 'Price Sensitivity (%)',
         data: sensData,
-        backgroundColor: ['#e63946', '#2a9d8f', '#f4a261', '#e76f51', '#457b9d'],
+        backgroundColor: ['#ef4444', '#0d9488', '#f59e0b', '#ea580c', '#0284c7'],
         borderRadius: 6,
       }]
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
+      plugins: { 
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#0f172a',
+          titleColor: '#ffffff',
+          bodyColor: '#f8fafc',
+          padding: 10,
+          cornerRadius: 8,
+        }
+      },
       scales: {
-        x: { grid: { display: false }, ticks: { color: '#94a3b8' } },
-        y: { max: 100, grid: { color: 'rgba(148, 163, 184, 0.1)' }, ticks: { color: '#94a3b8' } }
+        x: { grid: { display: false }, ticks: { color: '#64748b', font: { family: 'Outfit', size: 11 } } },
+        y: { max: 100, grid: { color: 'rgba(226, 232, 240, 0.8)' }, ticks: { color: '#64748b', font: { family: 'Outfit', size: 11 } } }
       }
     }
   });
@@ -372,7 +402,7 @@ function setupCampaignStudioModule() {
   document.getElementById('generate-campaign-btn').addEventListener('click', async () => {
     const btn = document.getElementById('generate-campaign-btn');
     btn.disabled = true;
-    btn.innerHTML = '<span class="spinner"></span> Running LangGraph Multi-Agent Pipeline...';
+    btn.innerHTML = '<span class="spinner"></span> Running Multi-Agent Pipeline...';
 
     const payload = {
       region_id: regSel.value,
@@ -440,7 +470,7 @@ function renderBudgetDonutChart(alloc, amounts, totalBudget) {
       labels: labels,
       datasets: [{
         data: data,
-        backgroundColor: ['#ff6b35', '#2e86ab', '#2a9d8f', '#f7c59f', '#e63946'],
+        backgroundColor: ['#ff6b35', '#0284c7', '#0d9488', '#f59e0b', '#8b5cf6'],
         borderWidth: 0,
       }]
     },
@@ -448,7 +478,14 @@ function renderBudgetDonutChart(alloc, amounts, totalBudget) {
       responsive: true,
       maintainAspectRatio: false,
       plugins: {
-        legend: { position: 'right', labels: { color: '#94a3b8' } }
+        legend: { position: 'right', labels: { color: '#334155', font: { family: 'Outfit', size: 11, weight: '500' } } },
+        tooltip: {
+          backgroundColor: '#0f172a',
+          titleColor: '#ffffff',
+          bodyColor: '#f8fafc',
+          padding: 10,
+          cornerRadius: 8,
+        }
       },
       cutout: '65%',
     }
@@ -459,10 +496,10 @@ function renderBudgetDonutChart(alloc, amounts, totalBudget) {
   tbody.innerHTML = Object.entries(bAlloc).map(([k, v]) => {
     const amt = amounts ? (amounts[k] || v * totalBudget) : (v * totalBudget);
     return `
-      <tr style="border-bottom: 1px solid rgba(148, 163, 184, 0.1);">
-        <td style="padding: 0.4rem 0;">${k.replace('_', ' ').toUpperCase()}</td>
-        <td style="padding: 0.4rem 0; text-align: right; color: #ff6b35; font-weight:700;">${(v * 100).toFixed(1)}%</td>
-        <td style="padding: 0.4rem 0; text-align: right; font-weight: 700;">${formatINR(amt)}</td>
+      <tr>
+        <td><b>${k.replace('_', ' ').toUpperCase()}</b></td>
+        <td style="text-align: right; color: #ea580c; font-weight: 700;">${(v * 100).toFixed(1)}%</td>
+        <td style="text-align: right; font-weight: 700; color: #0f172a;">${formatINR(amt)}</td>
       </tr>
     `;
   }).join('');
@@ -485,7 +522,7 @@ function setupSimulationModule() {
       slider.min = 10; slider.max = 80; slider.step = 5; slider.value = 35;
       sliderVal.textContent = '+35%';
     } else if (sc === 'weather') {
-      sliderLabel.textContent = '🌡️ Temperature Deviation (°C from monthly baseline)';
+      sliderLabel.textContent = '🌡️ Temperature Deviation (°C from baseline)';
       slider.min = -12; slider.max = 12; slider.step = 0.5; slider.value = 4;
       sliderVal.textContent = '+4.0 °C';
     } else if (sc === 'budget') {
@@ -510,7 +547,7 @@ function setupSimulationModule() {
   document.getElementById('run-simulation-btn').addEventListener('click', async () => {
     const btn = document.getElementById('run-simulation-btn');
     btn.disabled = true;
-    btn.innerHTML = '<span class="spinner"></span> Calculating Elasticities...';
+    btn.innerHTML = '<span class="spinner"></span> Running Simulation...';
 
     const payload = {
       region_id: regSel.value,
@@ -527,13 +564,13 @@ function setupSimulationModule() {
       }).then(r => r.json());
 
       renderSimulationResults(res);
-      showToast('Simulation Computed', 'success');
+      showToast('Simulation Completed', 'success');
     } catch (err) {
       console.error(err);
       renderSimulationResults(getFallbackSimulation(payload));
     } finally {
       btn.disabled = false;
-      btn.innerHTML = '▶ Run Mathematical Simulation';
+      btn.innerHTML = '▶ Run Scenario Simulation';
     }
   });
 }
@@ -575,17 +612,26 @@ function renderSimulationComparisonChart(base, sim, deltaPct) {
       datasets: [{
         label: 'Estimated 7-Day Revenue (₹)',
         data: [base, sim],
-        backgroundColor: ['#2e86ab', deltaPct >= 0 ? '#ff6b35' : '#e63946'],
+        backgroundColor: ['#0284c7', deltaPct >= 0 ? '#10b981' : '#ef4444'],
         borderRadius: 8,
       }]
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
+      plugins: { 
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#0f172a',
+          titleColor: '#ffffff',
+          bodyColor: '#f8fafc',
+          padding: 10,
+          cornerRadius: 8,
+        }
+      },
       scales: {
-        x: { grid: { display: false }, ticks: { color: '#94a3b8' } },
-        y: { grid: { color: 'rgba(148, 163, 184, 0.1)' }, ticks: { color: '#94a3b8', callback: v => formatINR(v) } }
+        x: { grid: { display: false }, ticks: { color: '#64748b', font: { family: 'Outfit', size: 11 } } },
+        y: { grid: { color: 'rgba(226, 232, 240, 0.8)' }, ticks: { color: '#64748b', font: { family: 'Outfit', size: 11 }, callback: v => formatINR(v) } }
       }
     }
   });
@@ -619,7 +665,7 @@ async function submitSellerQuestion() {
   // Append User message
   const userMsg = document.createElement('div');
   userMsg.className = 'chat-bubble chat-bubble-user';
-  userMsg.innerHTML = `<b>Seller Query:</b> ${q}`;
+  userMsg.innerHTML = `<b>Seller Question:</b> ${q}`;
   chatContainer.appendChild(userMsg);
 
   const btn = document.getElementById('ask-seller-btn');
@@ -647,7 +693,7 @@ async function submitSellerQuestion() {
     renderSellerResponse(getFallbackSellerResponse(payload), chatContainer);
   } finally {
     btn.disabled = false;
-    btn.innerHTML = '🔍 Ask Grounded AI Advisor';
+    btn.innerHTML = '🔍 Ask Advisor';
     input.value = '';
     chatContainer.scrollTop = chatContainer.scrollHeight;
   }
@@ -664,24 +710,24 @@ function renderSellerResponse(res, chatContainer) {
 
   aiMsg.innerHTML = `
     <div class="provenance-tag">Source: XGBoost Forecast + Empirical Market Price Percentiles</div>
-    <div style="font-size:1.05rem;line-height:1.6;color:#f8fafc;margin-bottom:1rem;">
+    <div class="advisor-text">
       ${res.answer.replace(/\n/g, '<br>')}
     </div>
     <div class="benchmark-container">
       <div class="benchmark-tier">
         <div class="tier-title">Entry Tier (p25)</div>
         <div class="tier-price">${formatINR(p25)}</div>
-        <div style="font-size:0.75rem;color:#94a3b8;">Volume Driver</div>
+        <div style="font-size:0.78rem; color: var(--text-muted); font-weight: 500;">Volume Driver</div>
       </div>
       <div class="benchmark-tier median">
-        <div class="tier-title" style="color:#ff6b35;">Market Median (p50)</div>
-        <div class="tier-price" style="color:#ff6b35;">${formatINR(p50)}</div>
-        <div style="font-size:0.75rem;color:#ff6b35;">Optimal Sweet Spot</div>
+        <div class="tier-title" style="color:#ea580c;">Market Median (p50)</div>
+        <div class="tier-price" style="color:#ea580c;">${formatINR(p50)}</div>
+        <div style="font-size:0.78rem; color:#ea580c; font-weight: 600;">Optimal Sweet Spot</div>
       </div>
       <div class="benchmark-tier">
         <div class="tier-title">Premium Tier (p75)</div>
         <div class="tier-price">${formatINR(p75)}</div>
-        <div style="font-size:0.75rem;color:#94a3b8;">High Margin</div>
+        <div style="font-size:0.78rem; color: var(--text-muted); font-weight: 500;">High Margin</div>
       </div>
     </div>
   `;

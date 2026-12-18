@@ -50,5 +50,13 @@ if STATIC_DIR.exists():
 
     @app.get("/", include_in_schema=False)
     def serve_ui():
-        """Serve the single-page HTML5 UI dashboard."""
-        return FileResponse(STATIC_DIR / "index.html")
+        """Serve the single-page HTML5 UI dashboard with no-cache headers."""
+        return FileResponse(
+            STATIC_DIR / "index.html",
+            headers={
+                "Cache-Control": "no-cache, no-store, must-revalidate, max-age=0",
+                "Pragma": "no-cache",
+                "Expires": "0",
+            },
+        )
+
