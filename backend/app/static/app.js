@@ -1,21 +1,90 @@
-// API Base URL
+/**
+ * TwinCart AI - Enterprise Frontend
+ * Preserves all existing backend integrations
+ */
+
+// ===== CONFIGURATION =====
 const API_BASE = 'http://localhost:8000/api';
 
-// Tab Management
-document.querySelectorAll('.nav-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-        // Remove active class from all tabs and content
-        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-        
-        // Add active class to clicked tab and corresponding content
-        tab.classList.add('active');
-        const tabId = tab.getAttribute('data-tab');
-        document.getElementById(tabId).classList.add('active');
-    });
+// ===== INITIALIZATION =====
+document.addEventListener('DOMContentLoaded', () => {
+    // Initialize Lucide icons
+    if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+    }
+    
+    // Setup event listeners
+    setupNavigation();
+    setupSidebar();
+    initializeCharts();
+    setupFormHandlers();
+    
+    // Load initial data
+    loadRegions();
 });
 
-// Utility Functions
+// ===== NAVIGATION =====
+function setupNavigation() {
+    const navItems = document.querySelectorAll('.nav-item');
+    
+    navItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+            e.preventDefault();
+            const pageId = item.getAttribute('data-page');
+            navigateToPage(pageId);
+        });
+    });
+}
+
+function navigateToPage(pageId) {
+    // Update nav active state
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.remove('active');
+    });
+    document.querySelector(`[data-page="${pageId}"]`).classList.add('active');
+    
+    // Update page content
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+    document.getElementById(`page-${pageId}`).classList.add('active');
+    
+    // Update page title
+    const titles = {
+        'overview': 'Overview',
+        'regional-twins': 'Regional Twins',
+        'campaign-studio': 'Campaign Studio',
+        'simulation': 'What-If Simulation',
+        'seller-intelligence': 'Seller Intelligence'
+    };
+    document.getElementById('currentPageTitle').textContent = titles[pageId] || pageId;
+    
+    // Reinitialize Lucide icons
+    if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+    }
+}
+
+// ===== SIDEBAR =====
+function setupSidebar() {
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const mobileSidebarToggle = document.getElementById('mobileSidebarToggle');
+    const sidebar = document.getElementById('sidebar');
+    
+    if (sidebarToggle) {
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+        });
+    }
+    
+    if (mobileSidebarToggle) {
+        mobileSidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+        });
+    }
+}
+
+// ===== UTILITY FUNCTIONS =====
 function showLoading() {
     document.getElementById('loadingOverlay').classList.add('active');
 }
@@ -24,146 +93,195 @@ function hideLoading() {
     document.getElementById('loadingOverlay').classList.remove('active');
 }
 
-function showToast(message) {
+function showToast(message, type = 'success') {
     const toast = document.getElementById('toast');
-    toast.textContent = message;
+    const toastMessage = toast.querySelector('.toast-message');
+    toastMessage.textContent = message;
     toast.classList.add('show');
     setTimeout(() => toast.classList.remove('show'), 3000);
 }
 
-// Initialize Charts on Dashboard
-let accuracyChart = null;
+// ===== CHARTS =====
+let charts = {
+    accuracy: null,
+    demand: null,
+    budget: null,
+    revenue: null
+};
 
-function initDashboardCharts() {
-    // Accuracy Chart
+function initializeCharts() {
+    initAccuracyChart();
+}
+
+function initAccuracyChart() {
     const ctx = document.getElementById('accuracyChart');
-    if (ctx && !accuracyChart) {
-        accuracyChart = new Chart(ctx, {
-            type: 'line',
-            data: {
-                labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
-                datasets: [{
-                    label: 'Forecast Accuracy',
-                    data: [78, 82, 85, 88],
-                    borderColor: '#FF6B35',
-                    backgroundColor: 'rgba(255, 107, 53, 0.1)',
-                    tension: 0.4,
-                    fill: true
-                }]
+    if (!ctx) return;
+    
+    if (charts.accuracy) {
+        charts.accuracy.destroy();
+    }
+    
+    charts.accuracy = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+            datasets: [{
+                label: 'Forecast Accuracy',
+                data: [78, 82, 85, 88],
+                borderColor: '#F97316',
+                backgroundColor: 'rgba(249, 115, 22, 0.1)',
+                tension: 0.4,
+                fill: true,
+                borderWidth: 2,
+                pointRadius: 4,
+                pointHoverRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    backgroundColor: '#1F2937',
+                    titleColor: '#fff',
+                    bodyColor: '#fff',
+                    padding: 12,
+                    borderColor: '#E5E7EB',
+                    borderWidth: 1
+                }
             },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: false
+            scales: {
+                y: {
+                    beginAtZero: false,
+                    min: 70,
+                    max: 100,
+                    ticks: {
+                        callback: function(value) {
+                            return value + '%';
+                        }
+                    },
+                    grid: {
+                        color: '#F3F4F6'
                     }
                 },
-                scales: {
-                    y: {
-                        beginAtZero: false,
-                        min: 70,
-                        max: 100,
-                        ticks: {
-                            callback: function(value) {
-                                return value + '%';
-                            }
-                        }
+                x: {
+                    grid: {
+                        display: false
                     }
                 }
             }
+        }
+    });
+}
+
+// ===== REGIONAL TWINS =====
+let regionalData = {};
+
+async function loadRegions() {
+    try {
+        const response = await fetch(`${API_BASE}/twins/regions`);
+        if (!response.ok) throw new Error('Failed to load regions');
+        
+        const regions = await response.json();
+        regionalData = {};
+        
+        regions.forEach(region => {
+            regionalData[region.region_id] = region;
         });
+        
+        console.log('Loaded regions:', Object.keys(regionalData).length);
+    } catch (error) {
+        console.error('Error loading regions:', error);
     }
 }
 
-// Regional Twin Data
-const regionalData = {
-    'TN-01': {
-        state: 'Tamil Nadu',
-        sensitivity: '62%',
-        temp: '29.5°C',
-        festivals: 4,
-        languages: ['Tamil', 'English'],
-        categories: ['Apparel', 'Silver Jewelry', 'Home Textiles', 'Kitchenware']
-    },
-    'MH-01': {
-        state: 'Maharashtra',
-        sensitivity: '58%',
-        temp: '27.2°C',
-        festivals: 4,
-        languages: ['Marathi', 'Hindi', 'English'],
-        categories: ['Apparel', 'Electronics', 'Footwear', 'Beauty']
-    },
-    'KA-01': {
-        state: 'Karnataka',
-        sensitivity: '56%',
-        temp: '26.5°C',
-        festivals: 4,
-        languages: ['Kannada', 'English', 'Hindi'],
-        categories: ['Apparel', 'Electronics', 'Footwear', 'Beauty']
-    },
-    'GJ-01': {
-        state: 'Gujarat',
-        sensitivity: '60%',
-        temp: '27.0°C',
-        festivals: 4,
-        languages: ['Gujarati', 'Hindi', 'English'],
-        categories: ['Apparel', 'Footwear', 'Home Decor', 'Electronics']
-    }
-};
-
-// Regional Twins - Load region data
-let demandChart = null;
-
-document.getElementById('regionSelect')?.addEventListener('change', (e) => {
+document.getElementById('regionSelect')?.addEventListener('change', async (e) => {
     const regionId = e.target.value;
-    const data = regionalData[regionId];
+    if (!regionId) {
+        document.getElementById('regionDataContainer').style.display = 'none';
+        return;
+    }
     
-    if (data) {
-        document.getElementById('regionState').textContent = data.state;
-        document.getElementById('regionSensitivity').textContent = data.sensitivity;
-        document.getElementById('regionTemp').textContent = data.temp;
-        document.getElementById('regionFestivals').textContent = data.festivals;
+    showLoading();
+    
+    try {
+        const response = await fetch(`${API_BASE}/twins/regions/${regionId}`);
+        if (!response.ok) throw new Error('Failed to load region data');
         
-        // Languages
-        const languagesContainer = document.getElementById('regionLanguages');
-        languagesContainer.innerHTML = data.languages.map(lang => 
-            `<span class="tag">${lang}</span>`
-        ).join('');
-        
-        // Categories
-        const categoriesContainer = document.getElementById('regionCategories');
-        categoriesContainer.innerHTML = data.categories.map(cat => 
-            `<span class="tag">${cat}</span>`
-        ).join('');
-        
-        // Update demand chart
-        updateDemandChart(regionId);
+        const data = await response.json();
+        displayRegionData(data);
+        document.getElementById('regionDataContainer').style.display = 'block';
+    } catch (error) {
+        console.error('Error loading region:', error);
+        showToast('Error loading region data', 'error');
+    } finally {
+        hideLoading();
     }
 });
+
+function displayRegionData(data) {
+    // Update metrics
+    document.getElementById('regionState').textContent = data.state;
+    document.getElementById('regionSensitivity').textContent = (data.price_sensitivity * 100).toFixed(0) + '%';
+    document.getElementById('regionTemp').textContent = data.avg_temperature_c.toFixed(1) + '°C';
+    document.getElementById('regionFestivals').textContent = data.active_festivals.length;
+    
+    // Sensitivity label
+    const sensitivity = data.price_sensitivity;
+    const sensitivityLabel = document.getElementById('regionSensitivityLabel');
+    if (sensitivity > 0.7) {
+        sensitivityLabel.textContent = 'Very high';
+        sensitivityLabel.className = 'metric-change negative';
+    } else if (sensitivity > 0.6) {
+        sensitivityLabel.textContent = 'High';
+        sensitivityLabel.className = 'metric-change';
+    } else {
+        sensitivityLabel.textContent = 'Moderate';
+        sensitivityLabel.className = 'metric-change positive';
+    }
+    
+    // Languages
+    const languagesContainer = document.getElementById('regionLanguages');
+    languagesContainer.innerHTML = data.languages.map(lang => 
+        `<span class="tag">${lang}</span>`
+    ).join('');
+    
+    // Categories
+    const categoriesContainer = document.getElementById('regionCategories');
+    categoriesContainer.innerHTML = data.top_categories.map(cat => 
+        `<span class="tag">${cat}</span>`
+    ).join('');
+    
+    // Update demand chart
+    updateDemandChart(data.region_id);
+}
 
 function updateDemandChart(regionId) {
     const ctx = document.getElementById('demandChart');
     if (!ctx) return;
     
-    // Sample demand data
+    // Sample demand data - in production this would come from the API
     const demandData = [65, 72, 78, 85, 88, 82, 79];
     
-    if (demandChart) {
-        demandChart.destroy();
+    if (charts.demand) {
+        charts.demand.destroy();
     }
     
-    demandChart = new Chart(ctx, {
+    charts.demand = new Chart(ctx, {
         type: 'line',
         data: {
             labels: ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7'],
             datasets: [{
                 label: 'Demand Index',
                 data: demandData,
-                borderColor: '#FF6B35',
-                backgroundColor: 'rgba(255, 107, 53, 0.1)',
+                borderColor: '#F97316',
+                backgroundColor: 'rgba(249, 115, 22, 0.1)',
                 tension: 0.4,
                 fill: true,
+                borderWidth: 2,
                 pointRadius: 5,
                 pointHoverRadius: 7
             }]
@@ -174,25 +292,61 @@ function updateDemandChart(regionId) {
             plugins: {
                 legend: {
                     display: false
+                },
+                tooltip: {
+                    backgroundColor: '#1F2937',
+                    titleColor: '#fff',
+                    bodyColor: '#fff',
+                    padding: 12,
+                    borderColor: '#E5E7EB',
+                    borderWidth: 1
                 }
             },
             scales: {
                 y: {
                     beginAtZero: false,
                     min: 50,
-                    max: 100
+                    max: 100,
+                    grid: {
+                        color: '#F3F4F6'
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
                 }
             }
         }
     });
 }
 
-// Campaign Generation
-let budgetChart = null;
+// ===== CAMPAIGN STUDIO =====
+function setupFormHandlers() {
+    // Campaign Generation
+    document.getElementById('generateCampaign')?.addEventListener('click', generateCampaign);
+    
+    // Simulation
+    document.getElementById('runSimulation')?.addEventListener('click', runSimulation);
+    
+    // Seller Intelligence
+    document.getElementById('askAdvisor')?.addEventListener('click', askSellerAdvisor);
+    
+    // Dashboard refresh
+    document.getElementById('refreshDashboard')?.addEventListener('click', () => {
+        showToast('Dashboard refreshed');
+        initializeCharts();
+    });
+}
 
-document.getElementById('generateCampaign')?.addEventListener('click', async () => {
+async function generateCampaign() {
     const regionId = document.getElementById('campaignRegion').value;
     const segmentId = document.getElementById('campaignSegment').value || null;
+    
+    if (!regionId) {
+        showToast('Please select a region', 'error');
+        return;
+    }
     
     showLoading();
     
@@ -214,12 +368,12 @@ document.getElementById('generateCampaign')?.addEventListener('click', async () 
         displayCampaignResults(data);
         showToast('Campaign generated successfully!');
     } catch (error) {
-        showToast('Error generating campaign: ' + error.message);
+        showToast('Error generating campaign: ' + error.message, 'error');
         console.error(error);
     } finally {
         hideLoading();
     }
-});
+}
 
 function displayCampaignResults(data) {
     const resultsContainer = document.getElementById('campaignResults');
@@ -233,20 +387,24 @@ function displayCampaignResults(data) {
     
     // Demand Forecast
     const demandContainer = document.getElementById('campaignDemand');
-    demandContainer.innerHTML = Object.entries(data.demand_forecast)
+    const demandEntries = Object.entries(data.demand_forecast)
         .slice(0, 5)
-        .map(([category, value]) => 
-            `<div class="region-item">
-                <div class="region-name">${category}</div>
-                <div class="region-metric">${Math.round(value)}/100</div>
-            </div>`
-        ).join('');
+        .sort((a, b) => b[1] - a[1]);
+    
+    demandContainer.innerHTML = demandEntries.map(([category, value]) => `
+        <div class="demand-item">
+            <span style="font-weight: 600; color: var(--gray-900); text-transform: capitalize;">${category}</span>
+            <span style="font-weight: 700; color: var(--accent);">${Math.round(value)}/100</span>
+        </div>
+    `).join('');
     
     // Campaign Copy
     const copyContainer = document.getElementById('campaignCopy');
-    copyContainer.innerHTML = data.campaign_copy.map(copy => 
-        `<div class="campaign-copy-item">${copy}</div>`
-    ).join('');
+    copyContainer.innerHTML = data.campaign_copy.map((copy, index) => `
+        <div class="campaign-copy-item">
+            ${copy}
+        </div>
+    `).join('');
     
     // Budget Allocation
     displayBudgetChart(data.budget_allocation);
@@ -256,8 +414,8 @@ function displayBudgetChart(budgetData) {
     const ctx = document.getElementById('budgetChart');
     if (!ctx) return;
     
-    if (budgetChart) {
-        budgetChart.destroy();
+    if (charts.budget) {
+        charts.budget.destroy();
     }
     
     const labels = Object.keys(budgetData).map(key => 
@@ -265,7 +423,7 @@ function displayBudgetChart(budgetData) {
     );
     const values = Object.values(budgetData).map(v => (v * 100).toFixed(1));
     
-    budgetChart = new Chart(ctx, {
+    charts.budget = new Chart(ctx, {
         type: 'bar',
         data: {
             labels: labels,
@@ -273,12 +431,13 @@ function displayBudgetChart(budgetData) {
                 label: 'Budget Allocation (%)',
                 data: values,
                 backgroundColor: [
-                    '#FF6B35',
-                    '#F7931E',
-                    '#0284C7',
+                    '#F97316',
+                    '#EA580C',
+                    '#2563EB',
                     '#10B981',
                     '#F59E0B'
-                ]
+                ],
+                borderRadius: 6
             }]
         },
         options: {
@@ -287,6 +446,19 @@ function displayBudgetChart(budgetData) {
             plugins: {
                 legend: {
                     display: false
+                },
+                tooltip: {
+                    backgroundColor: '#1F2937',
+                    titleColor: '#fff',
+                    bodyColor: '#fff',
+                    padding: 12,
+                    borderColor: '#E5E7EB',
+                    borderWidth: 1,
+                    callbacks: {
+                        label: function(context) {
+                            return context.parsed.y + '%';
+                        }
+                    }
                 }
             },
             scales: {
@@ -297,6 +469,14 @@ function displayBudgetChart(budgetData) {
                         callback: function(value) {
                             return value + '%';
                         }
+                    },
+                    grid: {
+                        color: '#F3F4F6'
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
                     }
                 }
             }
@@ -304,13 +484,16 @@ function displayBudgetChart(budgetData) {
     });
 }
 
-// Simulation
-let revenueChart = null;
-
-document.getElementById('runSimulation')?.addEventListener('click', async () => {
+// ===== SIMULATION =====
+async function runSimulation() {
     const regionId = document.getElementById('simRegion').value;
     const budget = parseFloat(document.getElementById('simBudget').value);
     const strategy = document.getElementById('simStrategy').value;
+    
+    if (!regionId) {
+        showToast('Please select a region', 'error');
+        return;
+    }
     
     showLoading();
     
@@ -332,14 +515,14 @@ document.getElementById('runSimulation')?.addEventListener('click', async () => 
         
         const data = await response.json();
         displaySimulationResults(data, budget);
-        showToast('Simulation completed!');
+        showToast('Simulation completed successfully!');
     } catch (error) {
-        showToast('Error running simulation: ' + error.message);
+        showToast('Error running simulation: ' + error.message, 'error');
         console.error(error);
     } finally {
         hideLoading();
     }
-});
+}
 
 function displaySimulationResults(data, budget) {
     const resultsContainer = document.getElementById('simulationResults');
@@ -352,8 +535,27 @@ function displaySimulationResults(data, budget) {
     document.getElementById('simRevenue').textContent = '$' + data.revenue_usd.toLocaleString();
     document.getElementById('simRevenueChange').textContent = '+18%';
     
-    document.getElementById('simROI').textContent = data.roi.toFixed(1) + 'x';
-    document.getElementById('simROIChange').textContent = data.roi >= 5 ? 'Excellent' : 'Good';
+    const roi = data.roi;
+    document.getElementById('simROI').textContent = roi.toFixed(1) + 'x';
+    
+    const roiLabel = document.getElementById('simROILabel');
+    if (roi >= 7) {
+        roiLabel.textContent = 'Excellent';
+        roiLabel.className = 'metric-change positive';
+    } else if (roi >= 5) {
+        roiLabel.textContent = 'Good';
+        roiLabel.className = 'metric-change positive';
+    } else if (roi >= 3) {
+        roiLabel.textContent = 'Moderate';
+        roiLabel.className = 'metric-change';
+    } else {
+        roiLabel.textContent = 'Low';
+        roiLabel.className = 'metric-change negative';
+    }
+    
+    // Cost per acquisition (estimated)
+    const cpa = budget / (data.revenue_usd * data.conversion_rate);
+    document.getElementById('simCPA').textContent = '$' + cpa.toFixed(2);
     
     // Revenue Chart
     displayRevenueChart(budget, data.revenue_usd);
@@ -363,8 +565,8 @@ function displayRevenueChart(budget, revenue) {
     const ctx = document.getElementById('revenueChart');
     if (!ctx) return;
     
-    if (revenueChart) {
-        revenueChart.destroy();
+    if (charts.revenue) {
+        charts.revenue.destroy();
     }
     
     // Generate 30-day projection
@@ -375,7 +577,7 @@ function displayRevenueChart(budget, revenue) {
         return (revenue * growthFactor * randomFactor) / 30;
     });
     
-    revenueChart = new Chart(ctx, {
+    charts.revenue = new Chart(ctx, {
         type: 'line',
         data: {
             labels: days,
@@ -385,7 +587,10 @@ function displayRevenueChart(budget, revenue) {
                 borderColor: '#10B981',
                 backgroundColor: 'rgba(16, 185, 129, 0.1)',
                 tension: 0.4,
-                fill: true
+                fill: true,
+                borderWidth: 2,
+                pointRadius: 0,
+                pointHoverRadius: 5
             }]
         },
         options: {
@@ -394,6 +599,19 @@ function displayRevenueChart(budget, revenue) {
             plugins: {
                 legend: {
                     display: false
+                },
+                tooltip: {
+                    backgroundColor: '#1F2937',
+                    titleColor: '#fff',
+                    bodyColor: '#fff',
+                    padding: 12,
+                    borderColor: '#E5E7EB',
+                    borderWidth: 1,
+                    callbacks: {
+                        label: function(context) {
+                            return '$' + context.parsed.y.toLocaleString();
+                        }
+                    }
                 }
             },
             scales: {
@@ -403,6 +621,14 @@ function displayRevenueChart(budget, revenue) {
                         callback: function(value) {
                             return '$' + value.toLocaleString();
                         }
+                    },
+                    grid: {
+                        color: '#F3F4F6'
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
                     }
                 }
             }
@@ -410,12 +636,12 @@ function displayRevenueChart(budget, revenue) {
     });
 }
 
-// Seller Intelligence
-document.getElementById('askAdvisor')?.addEventListener('click', async () => {
+// ===== SELLER INTELLIGENCE =====
+async function askSellerAdvisor() {
     const question = document.getElementById('sellerQuestion').value.trim();
     
     if (!question) {
-        showToast('Please enter a question');
+        showToast('Please enter a question', 'error');
         return;
     }
     
@@ -439,12 +665,12 @@ document.getElementById('askAdvisor')?.addEventListener('click', async () => {
         displayAdvisorResponse(data.answer);
         showToast('AI analysis complete!');
     } catch (error) {
-        showToast('Error: ' + error.message);
+        showToast('Error: ' + error.message, 'error');
         console.error(error);
     } finally {
         hideLoading();
     }
-});
+}
 
 function displayAdvisorResponse(answer) {
     const responseContainer = document.getElementById('sellerResponse');
@@ -453,13 +679,3 @@ function displayAdvisorResponse(answer) {
     responseContainer.style.display = 'block';
     answerContainer.textContent = answer;
 }
-
-// Initialize on load
-document.addEventListener('DOMContentLoaded', () => {
-    initDashboardCharts();
-    
-    // Load initial region data
-    if (document.getElementById('regionSelect')) {
-        document.getElementById('regionSelect').dispatchEvent(new Event('change'));
-    }
-});

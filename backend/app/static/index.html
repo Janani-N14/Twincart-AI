@@ -3,568 +3,897 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TwinCart AI - Hyperlocal Commerce Intelligence</title>
+    <title>TwinCart AI - Enterprise Commerce Intelligence Platform</title>
     <link rel="stylesheet" href="/static/styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-    <!-- Hero Section -->
-    <div class="hero-section">
-        <div class="container">
-            <div class="hero-content">
-                <div class="logo-badge">
-                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-                        <rect width="40" height="40" rx="12" fill="url(#gradient1)"/>
-                        <path d="M20 10L28 15V25L20 30L12 25V15L20 10Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <circle cx="20" cy="20" r="3" fill="white"/>
-                        <defs>
-                            <linearGradient id="gradient1" x1="0" y1="0" x2="40" y2="40">
-                                <stop offset="0%" stop-color="#FF6B35"/>
-                                <stop offset="100%" stop-color="#F7931E"/>
-                            </linearGradient>
-                        </defs>
-                    </svg>
-                </div>
-                <h1 class="hero-title">TwinCart AI</h1>
-                <p class="hero-subtitle">Hyperlocal Digital Twin & Agentic AI Platform for Bharat Commerce</p>
-                <div class="hero-badges">
-                    <span class="badge badge-primary">🤖 8 AI Agents</span>
-                    <span class="badge badge-secondary">🗺️ 15 Regional Twins</span>
-                    <span class="badge badge-accent">⚡ Real-time Forecasting</span>
-                </div>
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="32" height="32" rx="8" fill="#F97316"/>
+                    <path d="M16 8L22 12V20L16 24L10 20V12L16 8Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="16" cy="16" r="2" fill="white"/>
+                </svg>
+                <span class="logo-text">TwinCart AI</span>
             </div>
-        </div>
-    </div>
-
-    <!-- Main Navigation -->
-    <nav class="main-nav">
-        <div class="container">
-            <div class="nav-tabs">
-                <button class="nav-tab active" data-tab="dashboard">
-                    <span class="tab-icon">📊</span>
-                    <span>Dashboard</span>
-                </button>
-                <button class="nav-tab" data-tab="regions">
-                    <span class="tab-icon">🗺️</span>
-                    <span>Regional Twins</span>
-                </button>
-                <button class="nav-tab" data-tab="campaigns">
-                    <span class="tab-icon">📣</span>
-                    <span>Campaign Studio</span>
-                </button>
-                <button class="nav-tab" data-tab="simulation">
-                    <span class="tab-icon">🔮</span>
-                    <span>Simulation</span>
-                </button>
-                <button class="nav-tab" data-tab="seller">
-                    <span class="tab-icon">💼</span>
-                    <span>Seller Intel</span>
-                </button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Tab Content Container -->
-    <div class="container">
-        <!-- Dashboard Tab -->
-        <div id="dashboard" class="tab-content active">
-            <div class="section-header">
-                <h2 class="section-title">System Overview</h2>
-                <p class="section-subtitle">Real-time performance metrics and agent status</p>
-            </div>
-
-            <!-- KPI Cards -->
-            <div class="metrics-grid">
-                <div class="metric-card">
-                    <div class="metric-header">
-                        <span class="metric-icon">🎯</span>
-                        <span class="metric-status status-active"></span>
-                    </div>
-                    <div class="metric-value">15</div>
-                    <div class="metric-label">Active Regional Twins</div>
-                    <div class="metric-change positive">+2 this month</div>
-                </div>
-                
-                <div class="metric-card">
-                    <div class="metric-header">
-                        <span class="metric-icon">📈</span>
-                        <span class="metric-status status-active"></span>
-                    </div>
-                    <div class="metric-value">8</div>
-                    <div class="metric-label">AI Agents Running</div>
-                    <div class="metric-change positive">100% uptime</div>
-                </div>
-                
-                <div class="metric-card">
-                    <div class="metric-header">
-                        <span class="metric-icon">⚡</span>
-                        <span class="metric-status status-active"></span>
-                    </div>
-                    <div class="metric-value">~6s</div>
-                    <div class="metric-label">Avg Response Time</div>
-                    <div class="metric-change positive">-15% faster</div>
-                </div>
-                
-                <div class="metric-card">
-                    <div class="metric-header">
-                        <span class="metric-icon">💰</span>
-                        <span class="metric-status status-active"></span>
-                    </div>
-                    <div class="metric-value">₹2.4M</div>
-                    <div class="metric-label">Forecasted Revenue</div>
-                    <div class="metric-change positive">+18% growth</div>
-                </div>
-            </div>
-
-            <!-- Agent Pipeline Visualization -->
-            <div class="card">
-                <div class="card-header">
-                    <h3 class="card-title">🤖 AI Agent Pipeline Architecture</h3>
-                    <span class="badge badge-sm badge-success">All Systems Operational</span>
-                </div>
-                <div class="card-body">
-                    <div class="agent-flow">
-                        <div class="flow-stage">
-                            <div class="stage-title">Parallel Phase</div>
-                            <div class="agent-cards">
-                                <div class="agent-card">
-                                    <div class="agent-icon">📊</div>
-                                    <div class="agent-name">Trend Detection</div>
-                                    <div class="agent-status">Active</div>
-                                </div>
-                                <div class="agent-card">
-                                    <div class="agent-icon">🌦️</div>
-                                    <div class="agent-name">Weather & Festival</div>
-                                    <div class="agent-status">Active</div>
-                                </div>
-                                <div class="agent-card">
-                                    <div class="agent-icon">🔍</div>
-                                    <div class="agent-name">Catalog Gap</div>
-                                    <div class="agent-status">Active</div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="flow-arrow">→</div>
-                        
-                        <div class="flow-stage">
-                            <div class="stage-title">Fan-In</div>
-                            <div class="agent-cards">
-                                <div class="agent-card">
-                                    <div class="agent-icon">📈</div>
-                                    <div class="agent-name">Demand Forecasting</div>
-                                    <div class="agent-status">Active</div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="flow-arrow">→</div>
-                        
-                        <div class="flow-stage">
-                            <div class="stage-title">Sequential</div>
-                            <div class="agent-cards">
-                                <div class="agent-card">
-                                    <div class="agent-icon">📣</div>
-                                    <div class="agent-name">Campaign Generator</div>
-                                    <div class="agent-status">Active</div>
-                                </div>
-                                <div class="agent-card">
-                                    <div class="agent-icon">🎨</div>
-                                    <div class="agent-name">Banner Studio</div>
-                                    <div class="agent-status">Active</div>
-                                </div>
-                                <div class="agent-card">
-                                    <div class="agent-icon">💰</div>
-                                    <div class="agent-name">Budget Optimizer</div>
-                                    <div class="agent-status">Active</div>
-                                </div>
-                                <div class="agent-card">
-                                    <div class="agent-icon">📝</div>
-                                    <div class="agent-name">Explainability</div>
-                                    <div class="agent-status">Active</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Recent Activity -->
-            <div class="grid-2">
-                <div class="card">
-                    <div class="card-header">
-                        <h3 class="card-title">📊 Demand Forecast Accuracy</h3>
-                    </div>
-                    <div class="card-body">
-                        <canvas id="accuracyChart" height="250"></canvas>
-                    </div>
-                </div>
-                
-                <div class="card">
-                    <div class="card-header">
-                        <h3 class="card-title">🎯 Top Performing Regions</h3>
-                    </div>
-                    <div class="card-body">
-                        <div class="region-list">
-                            <div class="region-item">
-                                <div class="region-info">
-                                    <div class="region-name">Tamil Nadu</div>
-                                    <div class="region-code">TN-01</div>
-                                </div>
-                                <div class="region-metric">88% demand</div>
-                            </div>
-                            <div class="region-item">
-                                <div class="region-info">
-                                    <div class="region-name">Maharashtra</div>
-                                    <div class="region-code">MH-01</div>
-                                </div>
-                                <div class="region-metric">82% demand</div>
-                            </div>
-                            <div class="region-item">
-                                <div class="region-info">
-                                    <div class="region-name">Karnataka</div>
-                                    <div class="region-code">KA-01</div>
-                                </div>
-                                <div class="region-metric">79% demand</div>
-                            </div>
-                            <div class="region-item">
-                                <div class="region-info">
-                                    <div class="region-name">Gujarat</div>
-                                    <div class="region-code">GJ-01</div>
-                                </div>
-                                <div class="region-metric">76% demand</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <button id="sidebarToggle" class="sidebar-toggle" aria-label="Toggle sidebar">
+                <i data-lucide="panel-left-close"></i>
+            </button>
         </div>
 
-        <!-- Regional Twins Tab -->
-        <div id="regions" class="tab-content">
-            <div class="section-header">
-                <h2 class="section-title">Regional Digital Twins</h2>
-                <p class="section-subtitle">Hyperlocal market intelligence across 15 Indian regions</p>
-            </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="overview">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Overview</span>
+            </a>
+            <a href="#" class="nav-item" data-page="regional-twins">
+                <i data-lucide="map"></i>
+                <span>Regional Twins</span>
+            </a>
+            <a href="#" class="nav-item" data-page="campaign-studio">
+                <i data-lucide="megaphone"></i>
+                <span>Campaign Studio</span>
+            </a>
+            <a href="#" class="nav-item" data-page="simulation">
+                <i data-lucide="git-branch"></i>
+                <span>What-If Simulation</span>
+            </a>
+            <a href="#" class="nav-item" data-page="seller-intelligence">
+                <i data-lucide="bot"></i>
+                <span>Seller Intelligence</span>
+            </a>
+        </nav>
 
-            <div class="card mb-3">
-                <div class="card-body">
-                    <label class="form-label">Select Regional Twin</label>
-                    <select id="regionSelect" class="form-select">
-                        <option value="TN-01">Tamil Nadu (TN-01)</option>
-                        <option value="MH-01">Maharashtra (MH-01)</option>
-                        <option value="KA-01">Karnataka (KA-01)</option>
-                        <option value="GJ-01">Gujarat (GJ-01)</option>
-                        <option value="KL-01">Kerala (KL-01)</option>
-                        <option value="BR-01">Bihar (BR-01)</option>
-                        <option value="UP-01">Uttar Pradesh (UP-01)</option>
-                        <option value="WB-01">West Bengal (WB-01)</option>
-                        <option value="RJ-01">Rajasthan (RJ-01)</option>
-                        <option value="PB-01">Punjab (PB-01)</option>
-                        <option value="AP-01">Andhra Pradesh (AP-01)</option>
-                        <option value="TS-01">Telangana (TS-01)</option>
-                        <option value="MP-01">Madhya Pradesh (MP-01)</option>
-                        <option value="OD-01">Odisha (OD-01)</option>
-                        <option value="AS-01">Assam (AS-01)</option>
-                    </select>
+        <div class="sidebar-footer">
+            <div class="system-status">
+                <div class="status-indicator status-healthy"></div>
+                <div class="status-info">
+                    <div class="status-label">System Status</div>
+                    <div class="status-value">All Systems Operational</div>
                 </div>
             </div>
-
-            <div class="grid-4">
-                <div class="metric-card">
-                    <div class="metric-label">State</div>
-                    <div class="metric-value" id="regionState">Tamil Nadu</div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-label">Price Sensitivity</div>
-                    <div class="metric-value" id="regionSensitivity">62%</div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-label">Avg Temperature</div>
-                    <div class="metric-value" id="regionTemp">29.5°C</div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-label">Active Festivals</div>
-                    <div class="metric-value" id="regionFestivals">4</div>
-                </div>
-            </div>
-
-            <div class="grid-2">
-                <div class="card">
-                    <div class="card-header">
-                        <h3 class="card-title">🗣️ Languages</h3>
-                    </div>
-                    <div class="card-body">
-                        <div id="regionLanguages" class="tag-list"></div>
-                    </div>
-                </div>
-                
-                <div class="card">
-                    <div class="card-header">
-                        <h3 class="card-title">🏷️ Top Categories</h3>
-                    </div>
-                    <div class="card-body">
-                        <div id="regionCategories" class="tag-list"></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="card-header">
-                    <h3 class="card-title">📈 7-Day Demand Forecast</h3>
-                </div>
-                <div class="card-body">
-                    <canvas id="demandChart" height="300"></canvas>
-                </div>
-            </div>
+            <button class="sidebar-footer-btn">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </button>
         </div>
+    </aside>
 
-        <!-- Campaign Studio Tab -->
-        <div id="campaigns" class="tab-content">
-            <div class="section-header">
-                <h2 class="section-title">Campaign Studio</h2>
-                <p class="section-subtitle">AI-powered hyperlocal campaign generation</p>
-            </div>
-
-            <div class="card mb-3">
-                <div class="card-header">
-                    <h3 class="card-title">Campaign Parameters</h3>
+    <!-- Main Content -->
+    <main id="mainContent" class="main-content">
+        <!-- Top Navigation Bar -->
+        <header class="top-nav">
+            <div class="top-nav-left">
+                <button id="mobileSidebarToggle" class="mobile-menu-btn">
+                    <i data-lucide="menu"></i>
+                </button>
+                <div class="breadcrumb">
+                    <span class="breadcrumb-item" id="currentPageTitle">Overview</span>
                 </div>
-                <div class="card-body">
-                    <div class="grid-2 mb-2">
-                        <div class="form-group">
-                            <label class="form-label">Target Region</label>
-                            <select id="campaignRegion" class="form-select">
-                                <option value="TN-01">Tamil Nadu (TN-01)</option>
-                                <option value="MH-01">Maharashtra (MH-01)</option>
-                                <option value="KA-01">Karnataka (KA-01)</option>
-                                <option value="GJ-01">Gujarat (GJ-01)</option>
-                            </select>
+            </div>
+            <div class="top-nav-right">
+                <button class="icon-btn" aria-label="Search" title="Search">
+                    <i data-lucide="search"></i>
+                </button>
+                <button class="icon-btn" aria-label="Notifications" title="Notifications">
+                    <i data-lucide="bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-menu">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect width='32' height='32' fill='%23E5E7EB'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%236B7280' font-family='Arial' font-size='14' font-weight='600'%3EU%3C/text%3E%3C/svg%3E" alt="User" class="user-avatar">
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <div class="page-content">
+            <!-- Overview Page -->
+            <div id="page-overview" class="page active">
+                <div class="page-header">
+                    <div class="page-header-content">
+                        <h1 class="page-title">Welcome to TwinCart AI</h1>
+                        <p class="page-description">Your hyperlocal commerce intelligence at a glance</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <button class="btn btn-secondary">
+                            <i data-lucide="calendar"></i>
+                            <span>Last 30 days</span>
+                        </button>
+                        <button class="btn btn-secondary" id="refreshDashboard">
+                            <i data-lucide="refresh-cw"></i>
+                            <span>Refresh</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <div class="metric-icon" style="background: rgba(249, 115, 22, 0.1); color: #F97316;">
+                                <i data-lucide="map-pin"></i>
+                            </div>
+                            <span class="metric-trend positive">
+                                <i data-lucide="trending-up"></i>
+                                <span>+2</span>
+                            </span>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label">Customer Segment (Optional)</label>
-                            <select id="campaignSegment" class="form-select">
-                                <option value="">All Segments</option>
-                                <option value="students">Students & Gen-Z</option>
-                                <option value="middle-class">Middle Class Families</option>
-                                <option value="affluent">Affluent Shoppers</option>
-                            </select>
+                        <div class="metric-value">15</div>
+                        <div class="metric-label">Active Regional Twins</div>
+                        <div class="metric-footer">
+                            <span class="metric-change">Covering 15 Indian states</span>
                         </div>
                     </div>
-                    <button id="generateCampaign" class="btn btn-primary btn-block">
-                        <span>Generate Campaign</span>
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                            <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
 
-            <div id="campaignResults" class="campaign-results" style="display: none;">
-                <div class="grid-2 mb-3">
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <div class="metric-icon" style="background: rgba(37, 99, 235, 0.1); color: #2563EB;">
+                                <i data-lucide="bot"></i>
+                            </div>
+                            <span class="metric-trend positive">
+                                <i data-lucide="check-circle"></i>
+                                <span>100%</span>
+                            </span>
+                        </div>
+                        <div class="metric-value">8</div>
+                        <div class="metric-label">AI Agents Running</div>
+                        <div class="metric-footer">
+                            <span class="metric-change">All agents operational</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <div class="metric-icon" style="background: rgba(16, 185, 129, 0.1); color: #10B981;">
+                                <i data-lucide="zap"></i>
+                            </div>
+                            <span class="metric-trend positive">
+                                <i data-lucide="arrow-down"></i>
+                                <span>-15%</span>
+                            </span>
+                        </div>
+                        <div class="metric-value">~6.2s</div>
+                        <div class="metric-label">Avg Response Time</div>
+                        <div class="metric-footer">
+                            <span class="metric-change">Faster than last month</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <div class="metric-icon" style="background: rgba(16, 185, 129, 0.1); color: #10B981;">
+                                <i data-lucide="trending-up"></i>
+                            </div>
+                            <span class="metric-trend positive">
+                                <i data-lucide="trending-up"></i>
+                                <span>+18%</span>
+                            </span>
+                        </div>
+                        <div class="metric-value">₹24.8L</div>
+                        <div class="metric-label">Forecasted Revenue</div>
+                        <div class="metric-footer">
+                            <span class="metric-change">30-day projection</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Agent Pipeline -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-content">
+                            <h3 class="card-title">AI Agent Pipeline Architecture</h3>
+                            <p class="card-description">Multi-agent orchestration with parallel and sequential execution</p>
+                        </div>
+                        <span class="badge badge-success">
+                            <i data-lucide="check-circle"></i>
+                            All Systems Operational
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <div class="agent-pipeline">
+                            <!-- Parallel Phase -->
+                            <div class="pipeline-stage">
+                                <div class="stage-label">Parallel Phase</div>
+                                <div class="agent-group">
+                                    <div class="agent-node">
+                                        <div class="agent-icon">
+                                            <i data-lucide="trending-up"></i>
+                                        </div>
+                                        <div class="agent-info">
+                                            <div class="agent-name">Trend Detection</div>
+                                            <div class="agent-status">Running</div>
+                                        </div>
+                                        <div class="agent-indicator"></div>
+                                    </div>
+                                    <div class="agent-node">
+                                        <div class="agent-icon">
+                                            <i data-lucide="cloud-rain"></i>
+                                        </div>
+                                        <div class="agent-info">
+                                            <div class="agent-name">Weather & Festival</div>
+                                            <div class="agent-status">Running</div>
+                                        </div>
+                                        <div class="agent-indicator"></div>
+                                    </div>
+                                    <div class="agent-node">
+                                        <div class="agent-icon">
+                                            <i data-lucide="search"></i>
+                                        </div>
+                                        <div class="agent-info">
+                                            <div class="agent-name">Catalog Gap</div>
+                                            <div class="agent-status">Running</div>
+                                        </div>
+                                        <div class="agent-indicator"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Arrow -->
+                            <div class="pipeline-arrow">
+                                <i data-lucide="arrow-right"></i>
+                            </div>
+
+                            <!-- Fan-In -->
+                            <div class="pipeline-stage">
+                                <div class="stage-label">Fan-In</div>
+                                <div class="agent-group">
+                                    <div class="agent-node highlight">
+                                        <div class="agent-icon">
+                                            <i data-lucide="bar-chart-3"></i>
+                                        </div>
+                                        <div class="agent-info">
+                                            <div class="agent-name">Demand Forecasting</div>
+                                            <div class="agent-status">Running</div>
+                                        </div>
+                                        <div class="agent-indicator"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Arrow -->
+                            <div class="pipeline-arrow">
+                                <i data-lucide="arrow-right"></i>
+                            </div>
+
+                            <!-- Sequential Phase -->
+                            <div class="pipeline-stage">
+                                <div class="stage-label">Sequential</div>
+                                <div class="agent-group">
+                                    <div class="agent-node">
+                                        <div class="agent-icon">
+                                            <i data-lucide="megaphone"></i>
+                                        </div>
+                                        <div class="agent-info">
+                                            <div class="agent-name">Campaign Generator</div>
+                                            <div class="agent-status">Running</div>
+                                        </div>
+                                        <div class="agent-indicator"></div>
+                                    </div>
+                                    <div class="agent-node">
+                                        <div class="agent-icon">
+                                            <i data-lucide="palette"></i>
+                                        </div>
+                                        <div class="agent-info">
+                                            <div class="agent-name">Banner Studio</div>
+                                            <div class="agent-status">Running</div>
+                                        </div>
+                                        <div class="agent-indicator"></div>
+                                    </div>
+                                    <div class="agent-node">
+                                        <div class="agent-icon">
+                                            <i data-lucide="wallet"></i>
+                                        </div>
+                                        <div class="agent-info">
+                                            <div class="agent-name">Budget Optimizer</div>
+                                            <div class="agent-status">Running</div>
+                                        </div>
+                                        <div class="agent-indicator"></div>
+                                    </div>
+                                    <div class="agent-node">
+                                        <div class="agent-icon">
+                                            <i data-lucide="file-text"></i>
+                                        </div>
+                                        <div class="agent-info">
+                                            <div class="agent-name">Explainability</div>
+                                            <div class="agent-status">Running</div>
+                                        </div>
+                                        <div class="agent-indicator"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="grid-2">
                     <div class="card">
                         <div class="card-header">
-                            <h3 class="card-title">📊 Trends Detected</h3>
+                            <div class="card-header-content">
+                                <h3 class="card-title">Demand Forecast Accuracy</h3>
+                                <p class="card-description">XGBoost model performance over time</p>
+                            </div>
                         </div>
                         <div class="card-body">
-                            <div id="campaignTrends" class="tag-list"></div>
+                            <canvas id="accuracyChart" height="280"></canvas>
                         </div>
                     </div>
-                    
+
                     <div class="card">
                         <div class="card-header">
-                            <h3 class="card-title">📈 Demand Forecast</h3>
+                            <div class="card-header-content">
+                                <h3 class="card-title">Top Performing Regions</h3>
+                                <p class="card-description">By demand index (0-100)</p>
+                            </div>
                         </div>
                         <div class="card-body">
-                            <div id="campaignDemand"></div>
+                            <div class="region-list">
+                                <div class="region-list-item">
+                                    <div class="region-info">
+                                        <div class="region-name">Tamil Nadu</div>
+                                        <div class="region-code">TN-01</div>
+                                    </div>
+                                    <div class="region-metric">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 88%;"></div>
+                                        </div>
+                                        <span class="region-value">88</span>
+                                    </div>
+                                </div>
+                                <div class="region-list-item">
+                                    <div class="region-info">
+                                        <div class="region-name">Maharashtra</div>
+                                        <div class="region-code">MH-01</div>
+                                    </div>
+                                    <div class="region-metric">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 82%;"></div>
+                                        </div>
+                                        <span class="region-value">82</span>
+                                    </div>
+                                </div>
+                                <div class="region-list-item">
+                                    <div class="region-info">
+                                        <div class="region-name">Karnataka</div>
+                                        <div class="region-code">KA-01</div>
+                                    </div>
+                                    <div class="region-metric">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 79%;"></div>
+                                        </div>
+                                        <span class="region-value">79</span>
+                                    </div>
+                                </div>
+                                <div class="region-list-item">
+                                    <div class="region-info">
+                                        <div class="region-name">Gujarat</div>
+                                        <div class="region-code">GJ-01</div>
+                                    </div>
+                                    <div class="region-metric">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 76%;"></div>
+                                        </div>
+                                        <span class="region-value">76</span>
+                                    </div>
+                                </div>
+                                <div class="region-list-item">
+                                    <div class="region-info">
+                                        <div class="region-name">Kerala</div>
+                                        <div class="region-code">KL-01</div>
+                                    </div>
+                                    <div class="region-metric">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 74%;"></div>
+                                        </div>
+                                        <span class="region-value">74</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="card mb-3">
-                    <div class="card-header">
-                        <h3 class="card-title">📣 Generated Campaign Copy</h3>
-                    </div>
-                    <div class="card-body">
-                        <div id="campaignCopy" class="campaign-copy-list"></div>
-                    </div>
-                </div>
-
+                <!-- Activity Feed -->
                 <div class="card">
                     <div class="card-header">
-                        <h3 class="card-title">💰 Budget Allocation</h3>
+                        <div class="card-header-content">
+                            <h3 class="card-title">Recent Activity</h3>
+                            <p class="card-description">Latest system events and operations</p>
+                        </div>
+                        <button class="btn btn-secondary btn-sm">
+                            <span>View All</span>
+                            <i data-lucide="arrow-right"></i>
+                        </button>
                     </div>
                     <div class="card-body">
-                        <canvas id="budgetChart" height="300"></canvas>
+                        <div class="activity-feed">
+                            <div class="activity-item">
+                                <div class="activity-icon success">
+                                    <i data-lucide="check-circle"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Campaign generated for Tamil Nadu</div>
+                                    <div class="activity-meta">2 minutes ago • TN-01</div>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon info">
+                                    <i data-lucide="refresh-cw"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Demand forecast model updated</div>
+                                    <div class="activity-meta">15 minutes ago • XGBoost</div>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon success">
+                                    <i data-lucide="play-circle"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Simulation completed successfully</div>
+                                    <div class="activity-meta">1 hour ago • MH-01</div>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon info">
+                                    <i data-lucide="bot"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Seller intelligence query processed</div>
+                                    <div class="activity-meta">2 hours ago • Pricing Strategy</div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- Simulation Tab -->
-        <div id="simulation" class="tab-content">
-            <div class="section-header">
-                <h2 class="section-title">What-If Simulation</h2>
-                <p class="section-subtitle">Model revenue scenarios before campaign launch</p>
+            <!-- Regional Twins Page -->
+            <div id="page-regional-twins" class="page">
+                <div class="page-header">
+                    <div class="page-header-content">
+                        <h1 class="page-title">Regional Digital Twins</h1>
+                        <p class="page-description">Hyperlocal market intelligence across 15 Indian regions</p>
+                    </div>
+                </div>
+
+                <!-- Region Selector Card -->
+                <div class="card">
+                    <div class="card-body">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Select Regional Twin</label>
+                                <select id="regionSelect" class="form-select">
+                                    <option value="">Choose a region...</option>
+                                    <option value="TN-01">Tamil Nadu (TN-01)</option>
+                                    <option value="MH-01">Maharashtra (MH-01)</option>
+                                    <option value="KA-01">Karnataka (KA-01)</option>
+                                    <option value="GJ-01">Gujarat (GJ-01)</option>
+                                    <option value="KL-01">Kerala (KL-01)</option>
+                                    <option value="BR-01">Bihar (BR-01)</option>
+                                    <option value="UP-01">Uttar Pradesh (UP-01)</option>
+                                    <option value="WB-01">West Bengal (WB-01)</option>
+                                    <option value="RJ-01">Rajasthan (RJ-01)</option>
+                                    <option value="PB-01">Punjab (PB-01)</option>
+                                    <option value="AP-01">Andhra Pradesh (AP-01)</option>
+                                    <option value="TS-01">Telangana (TS-01)</option>
+                                    <option value="MP-01">Madhya Pradesh (MP-01)</option>
+                                    <option value="OD-01">Odisha (OD-01)</option>
+                                    <option value="AS-01">Assam (AS-01)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="regionDataContainer" style="display: none;">
+                    <!-- Region Overview Metrics -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-label">State</div>
+                            <div class="metric-value" id="regionState">-</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Price Sensitivity</div>
+                            <div class="metric-value" id="regionSensitivity">-</div>
+                            <div class="metric-footer">
+                                <span class="metric-change" id="regionSensitivityLabel">-</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Avg Temperature</div>
+                            <div class="metric-value" id="regionTemp">-</div>
+                            <div class="metric-footer">
+                                <span class="metric-change">Annual average</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Active Festivals</div>
+                            <div class="metric-value" id="regionFestivals">-</div>
+                            <div class="metric-footer">
+                                <span class="metric-change">Cultural events</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Region Details -->
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i data-lucide="languages"></i>
+                                    Languages & Communication
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="regionLanguages" class="tag-list"></div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i data-lucide="shopping-bag"></i>
+                                    Top Product Categories
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="regionCategories" class="tag-list"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Demand Forecast Chart -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-header-content">
+                                <h3 class="card-title">7-Day Demand Forecast</h3>
+                                <p class="card-description">Projected demand index with confidence intervals</p>
+                            </div>
+                            <span class="badge badge-secondary">XGBoost Model</span>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="demandChart" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <div class="card mb-3">
-                <div class="card-header">
-                    <h3 class="card-title">Simulation Parameters</h3>
+            <!-- Campaign Studio Page -->
+            <div id="page-campaign-studio" class="page">
+                <div class="page-header">
+                    <div class="page-header-content">
+                        <h1 class="page-title">Campaign Studio</h1>
+                        <p class="page-description">AI-powered hyperlocal campaign generation</p>
+                    </div>
                 </div>
-                <div class="card-body">
-                    <div class="grid-2 mb-2">
+
+                <!-- Campaign Parameters -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i data-lucide="settings"></i>
+                            Campaign Parameters
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Target Region</label>
+                                <select id="campaignRegion" class="form-select">
+                                    <option value="">Select region...</option>
+                                    <option value="TN-01">Tamil Nadu (TN-01)</option>
+                                    <option value="MH-01">Maharashtra (MH-01)</option>
+                                    <option value="KA-01">Karnataka (KA-01)</option>
+                                    <option value="GJ-01">Gujarat (GJ-01)</option>
+                                    <option value="KL-01">Kerala (KL-01)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Customer Segment</label>
+                                <select id="campaignSegment" class="form-select">
+                                    <option value="">All Segments</option>
+                                    <option value="students">Students & Gen-Z</option>
+                                    <option value="middle-class">Middle Class Families</option>
+                                    <option value="affluent">Affluent Shoppers</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button id="generateCampaign" class="btn btn-primary">
+                            <i data-lucide="sparkles"></i>
+                            <span>Generate Campaign</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Campaign Results -->
+                <div id="campaignResults" style="display: none;">
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i data-lucide="trending-up"></i>
+                                    Market Trends
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="campaignTrends" class="tag-list"></div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i data-lucide="bar-chart"></i>
+                                    Demand Forecast
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="campaignDemand" class="demand-list"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Generated Campaign Copy -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-header-content">
+                                <h3 class="card-title">
+                                    <i data-lucide="file-text"></i>
+                                    Generated Campaign Copy
+                                </h3>
+                                <p class="card-description">AI-generated hyperlocal marketing messages</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div id="campaignCopy" class="campaign-copy-list"></div>
+                        </div>
+                    </div>
+
+                    <!-- Budget Allocation -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-header-content">
+                                <h3 class="card-title">
+                                    <i data-lucide="wallet"></i>
+                                    Budget Allocation
+                                </h3>
+                                <p class="card-description">Optimized channel distribution</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="budgetChart" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- What-If Simulation Page -->
+            <div id="page-simulation" class="page">
+                <div class="page-header">
+                    <div class="page-header-content">
+                        <h1 class="page-title">What-If Simulation</h1>
+                        <p class="page-description">Model revenue scenarios before campaign launch</p>
+                    </div>
+                </div>
+
+                <!-- Simulation Parameters -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i data-lucide="settings"></i>
+                            Simulation Parameters
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Region</label>
+                                <select id="simRegion" class="form-select">
+                                    <option value="">Select region...</option>
+                                    <option value="TN-01">Tamil Nadu (TN-01)</option>
+                                    <option value="MH-01">Maharashtra (MH-01)</option>
+                                    <option value="KA-01">Karnataka (KA-01)</option>
+                                    <option value="GJ-01">Gujarat (GJ-01)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Marketing Budget (USD)</label>
+                                <input type="number" id="simBudget" class="form-input" value="5000" min="1000" step="500">
+                            </div>
+                        </div>
                         <div class="form-group">
-                            <label class="form-label">Region</label>
-                            <select id="simRegion" class="form-select">
-                                <option value="TN-01">Tamil Nadu (TN-01)</option>
-                                <option value="MH-01">Maharashtra (MH-01)</option>
+                            <label class="form-label">Campaign Strategy</label>
+                            <select id="simStrategy" class="form-select">
+                                <option value="aggressive">Aggressive - High spend, quick returns</option>
+                                <option value="balanced">Balanced - Moderate spend, steady growth</option>
+                                <option value="conservative">Conservative - Low spend, long-term</option>
                             </select>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label">Budget (USD)</label>
-                            <input type="number" id="simBudget" class="form-input" value="5000" min="1000" step="500">
+                        <button id="runSimulation" class="btn btn-primary">
+                            <i data-lucide="play"></i>
+                            <span>Run Simulation</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Simulation Results -->
+                <div id="simulationResults" style="display: none;">
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-label">Conversion Rate</div>
+                            <div class="metric-value" id="simConversion">-</div>
+                            <div class="metric-footer">
+                                <span class="metric-change positive" id="simConversionChange">-</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Projected Revenue</div>
+                            <div class="metric-value" id="simRevenue">-</div>
+                            <div class="metric-footer">
+                                <span class="metric-change positive" id="simRevenueChange">-</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">ROI</div>
+                            <div class="metric-value" id="simROI">-</div>
+                            <div class="metric-footer">
+                                <span class="metric-change" id="simROILabel">-</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Cost per Acquisition</div>
+                            <div class="metric-value" id="simCPA">-</div>
+                            <div class="metric-footer">
+                                <span class="metric-change">Per customer</span>
+                            </div>
                         </div>
                     </div>
-                    <div class="form-group mb-2">
-                        <label class="form-label">Campaign Strategy</label>
-                        <select id="simStrategy" class="form-select">
-                            <option value="aggressive">Aggressive - High spend, quick returns</option>
-                            <option value="balanced">Balanced - Moderate spend, steady growth</option>
-                            <option value="conservative">Conservative - Low spend, long-term</option>
-                        </select>
+
+                    <!-- Revenue Projection Chart -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-header-content">
+                                <h3 class="card-title">30-Day Revenue Projection</h3>
+                                <p class="card-description">Expected daily revenue based on campaign strategy</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="revenueChart" height="300"></canvas>
+                        </div>
                     </div>
-                    <button id="runSimulation" class="btn btn-primary btn-block">
-                        <span>Run Simulation</span>
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                            <path d="M6 4L14 10L6 16V4Z" fill="currentColor"/>
-                        </svg>
-                    </button>
                 </div>
             </div>
 
-            <div id="simulationResults" class="simulation-results" style="display: none;">
-                <div class="grid-3 mb-3">
-                    <div class="metric-card">
-                        <div class="metric-label">Conversion Rate</div>
-                        <div class="metric-value" id="simConversion">3.2%</div>
-                        <div class="metric-change positive" id="simConversionChange">+0.8%</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-label">Projected Revenue</div>
-                        <div class="metric-value" id="simRevenue">$45,230</div>
-                        <div class="metric-change positive" id="simRevenueChange">+18%</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-label">ROI</div>
-                        <div class="metric-value" id="simROI">9.0x</div>
-                        <div class="metric-change positive" id="simROIChange">Excellent</div>
+            <!-- Seller Intelligence Page -->
+            <div id="page-seller-intelligence" class="page">
+                <div class="page-header">
+                    <div class="page-header-content">
+                        <h1 class="page-title">Seller Intelligence</h1>
+                        <p class="page-description">AI-powered advisory for seller optimization</p>
                     </div>
                 </div>
 
-                <div class="card">
-                    <div class="card-header">
-                        <h3 class="card-title">📊 Revenue Projection (30 Days)</h3>
+                <div class="grid-layout">
+                    <!-- AI Advisor -->
+                    <div class="grid-main">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i data-lucide="bot"></i>
+                                    Ask the AI Advisor
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label class="form-label">Your Question</label>
+                                    <textarea id="sellerQuestion" class="form-textarea" rows="4" placeholder="e.g., What pricing strategy works best for apparel in Tamil Nadu during the Pongal festival season?"></textarea>
+                                </div>
+                                <button id="askAdvisor" class="btn btn-primary">
+                                    <i data-lucide="send"></i>
+                                    <span>Get AI Insights</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- AI Response -->
+                        <div id="sellerResponse" class="card" style="display: none;">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i data-lucide="sparkles"></i>
+                                    AI Advisor Response
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="advisorAnswer" class="advisor-response"></div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="card-body">
-                        <canvas id="revenueChart" height="300"></canvas>
+
+                    <!-- Sidebar -->
+                    <div class="grid-sidebar">
+                        <!-- Quick Tips -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i data-lucide="lightbulb"></i>
+                                    Quick Tips
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <ul class="tips-list">
+                                    <li>Focus on regional festivals 2-3 weeks before events</li>
+                                    <li>Price sensitivity highest in Bihar, UP, and MP</li>
+                                    <li>Mobile accessories have consistent cross-region demand</li>
+                                    <li>Social media yields 35% better ROI in Tier-2 cities</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Today's Insights -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i data-lucide="trending-up"></i>
+                                    Today's Insights
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="insight-list">
+                                    <div class="insight-item">
+                                        <div class="insight-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">
+                                            <i data-lucide="flame"></i>
+                                        </div>
+                                        <div class="insight-content">
+                                            <div class="insight-title">Cotton kurtas trending</div>
+                                            <div class="insight-desc">+45% demand in TN, KA, MH</div>
+                                        </div>
+                                    </div>
+                                    <div class="insight-item">
+                                        <div class="insight-icon" style="background: rgba(37, 99, 235, 0.1); color: #2563EB;">
+                                            <i data-lucide="cloud-rain"></i>
+                                        </div>
+                                        <div class="insight-content">
+                                            <div class="insight-title">Monsoon prep starting</div>
+                                            <div class="insight-desc">Footwear & umbrellas rising</div>
+                                        </div>
+                                    </div>
+                                    <div class="insight-item">
+                                        <div class="insight-icon" style="background: rgba(249, 115, 22, 0.1); color: #F97316;">
+                                            <i data-lucide="calendar"></i>
+                                        </div>
+                                        <div class="insight-content">
+                                            <div class="insight-title">Pongal approaching</div>
+                                            <div class="insight-desc">Tamil Nadu demand spike expected</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-
-        <!-- Seller Intelligence Tab -->
-        <div id="seller" class="tab-content">
-            <div class="section-header">
-                <h2 class="section-title">Seller Intelligence</h2>
-                <p class="section-subtitle">AI advisor for seller optimization</p>
-            </div>
-
-            <div class="card mb-3">
-                <div class="card-header">
-                    <h3 class="card-title">💬 Ask the AI Advisor</h3>
-                </div>
-                <div class="card-body">
-                    <div class="form-group mb-2">
-                        <label class="form-label">Your Question</label>
-                        <textarea id="sellerQuestion" class="form-textarea" rows="3" placeholder="e.g., What pricing strategy works best for apparel in Tamil Nadu?"></textarea>
-                    </div>
-                    <button id="askAdvisor" class="btn btn-primary btn-block">
-                        <span>Get AI Insights</span>
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                            <path d="M10 4L16 10L10 16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <div id="sellerResponse" class="card" style="display: none;">
-                <div class="card-header">
-                    <h3 class="card-title">🤖 AI Advisor Response</h3>
-                </div>
-                <div class="card-body">
-                    <div id="advisorAnswer" class="advisor-response"></div>
-                </div>
-            </div>
-
-            <div class="grid-2">
-                <div class="card">
-                    <div class="card-header">
-                        <h3 class="card-title">💡 Quick Tips</h3>
-                    </div>
-                    <div class="card-body">
-                        <ul class="tips-list">
-                            <li>Focus on regional festivals for 2-3 weeks before the event</li>
-                            <li>Price sensitivity is highest in Bihar, UP, and MP regions</li>
-                            <li>Mobile accessories have consistent demand across all regions</li>
-                            <li>Social media yields 35% better ROI in Tier-2 cities</li>
-                        </ul>
-                    </div>
-                </div>
-                
-                <div class="card">
-                    <div class="card-header">
-                        <h3 class="card-title">📈 Today's Insights</h3>
-                    </div>
-                    <div class="card-body">
-                        <div class="insight-item">
-                            <div class="insight-icon">🔥</div>
-                            <div class="insight-text">
-                                <div class="insight-title">Cotton kurtas trending</div>
-                                <div class="insight-desc">+45% demand in TN, KA, MH</div>
-                            </div>
-                        </div>
-                        <div class="insight-item">
-                            <div class="insight-icon">🌦️</div>
-                            <div class="insight-text">
-                                <div class="insight-title">Monsoon prep starting</div>
-                                <div class="insight-desc">Footwear & umbrellas rising</div>
-                            </div>
-                        </div>
-                        <div class="insight-item">
-                            <div class="insight-icon">🪔</div>
-                            <div class="insight-text">
-                                <div class="insight-title">Pongal approaching</div>
-                                <div class="insight-desc">Tamil Nadu demand spike expected</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    </main>
 
     <!-- Loading Overlay -->
     <div id="loadingOverlay" class="loading-overlay">
-        <div class="spinner"></div>
-        <p>Processing request...</p>
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Processing request...</p>
     </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="toast"></div>
+    <div id="toast" class="toast">
+        <i data-lucide="check-circle" class="toast-icon"></i>
+        <span class="toast-message">Success!</span>
+    </div>
 
     <script src="/static/app.js"></script>
 </body>
